@@ -1,0 +1,48 @@
+/sp.plan Module 3: The AI-Robot Brain (NVIDIA Isaac™)
+
+Objective:
+Design and document the AI perception, navigation, and training stack for humanoid robots using NVIDIA Isaac technologies.
+
+Chapter Plan:
+
+Chapter 1: NVIDIA Isaac Sim & Synthetic Data
+- Role of photorealistic simulation
+- Synthetic data generation for perception
+- Domain randomization concepts
+- Training-ready datasets
+
+Chapter 2: Isaac ROS & Visual SLAM
+- Hardware-accelerated perception pipelines
+- VSLAM concepts and workflows
+- Sensor fusion for humanoid robots
+- Real-time localization and mapping
+
+Chapter 3: Navigation & Motion Planning (Nav2)
+- Nav2 architecture overview
+- Path planning for bipedal humanoids
+- Obstacle avoidance and recovery
+- Integration with ROS 2 controllers
+
+Deliverables:
+- 3 Docusaurus MDX chapters
+- System architecture diagrams
+- Perception → planning data flow explanations
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

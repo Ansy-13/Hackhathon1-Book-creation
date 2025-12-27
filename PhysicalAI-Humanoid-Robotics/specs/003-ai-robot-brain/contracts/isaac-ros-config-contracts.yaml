@@ -1,0 +1,104 @@
+# Isaac ROS Configuration Contract
+# Defines the required configuration parameters for Isaac ROS components
+
+version: '1.0'
+services:
+  visual_slam:
+    image: 'nvcr.io/nvidia/isaac_ros/isaac_ros_visual_slam:latest'
+    parameters:
+      - key: 'enable_rectified_pose'
+        type: boolean
+        default: true
+        required: true
+        description: 'Enable rectified pose output'
+
+      - key: 'map_frame'
+        type: string
+        default: 'map'
+        required: true
+        description: 'Map frame ID for SLAM'
+
+      - key: 'base_frame'
+        type: string
+        default: 'base_link'
+        required: true
+        description: 'Base frame for robot pose'
+
+      - key: 'num_frames'
+        type: integer
+        default: 100
+        required: false
+        description: 'Number of frames to keep in sliding window'
+
+      - key: 'min_num_features'
+        type: integer
+        default: 100
+        required: true
+        description: 'Minimum number of features to track'
+
+      - key: 'max_num_features'
+        type: integer
+        default: 1000
+        required: true
+        description: 'Maximum number of features to track'
+
+  image_pipeline:
+    image: 'nvcr.io/nvidia/isaac_ros/isaac_ros_image_pipeline:latest'
+    parameters:
+      - key: 'input_width'
+        type: integer
+        required: true
+        description: 'Width of input image'
+
+      - key: 'input_height'
+        type: integer
+        required: true
+        description: 'Height of input image'
+
+      - key: 'enable_resize'
+        type: boolean
+        default: false
+        required: false
+        description: 'Enable image resizing'
+
+  detection:
+    image: 'nvcr.io/nvidia/isaac_ros/isaac_ros_detection:latest'
+    parameters:
+      - key: 'model_path'
+        type: string
+        required: true
+        description: 'Path to the detection model'
+
+      - key: 'confidence_threshold'
+        type: float
+        default: 0.5
+        required: false
+        description: 'Minimum confidence for detection'
+
+      - key: 'max_batch_size'
+        type: integer
+        default: 1
+        required: false
+        description: 'Maximum batch size for inference'
+
+hardware_requirements:
+  - gpu: 'NVIDIA RTX'
+    compute_capability: '7.5+'
+    memory: '8GB+'
+
+  - cuda: '11.8+'
+    nvidia_driver: '535+'
+
+  - cpu: '8+ cores'
+    memory: '16GB+'
+    os: 'Ubuntu 20.04+ or Windows 10+'
+
+integration_points:
+  - ros_distro: 'Humble Hawksbill'
+    compatibility: 'isaac_ros_* packages'
+
+  - middleware: 'DDS'
+    qos_profiles:
+      - sensor_data: 'reliable, keep_last(10)'
+      - services: 'reliable, keep_all()'
+      - actions: 'reliable, keep_last(1)'

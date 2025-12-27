@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">
+  <!-- Background -->
+  <rect width="200" height="80" fill="#2563eb" rx="10"/>
+
+  <!-- Robot head with AI circuit pattern -->
+  <circle cx="50" cy="30" r="15" fill="#f8fafc"/>
+  <circle cx="45" cy="27" r="2" fill="#1e293b"/>
+  <circle cx="55" cy="27" r="2" fill="#1e293b"/>
+  <path d="M43 33 Q50 37 57 33" stroke="#1e293b" stroke-width="1.5" fill="none"/>
+
+  <!-- Circuit pattern representing AI -->
+  <path d="M40 40 L45 38 L50 40 L55 38 L60 40" stroke="#1e293b" stroke-width="1" fill="none"/>
+  <circle cx="47" cy="39" r="1" fill="#1e293b"/>
+  <circle cx="53" cy="39" r="1" fill="#1e293b"/>
+
+  <!-- Humanoid body -->
+  <rect x="70" y="25" width="20" height="30" rx="3" fill="#f8fafc"/>
+  <rect x="65" y="35" width="30" height="15" rx="2" fill="#f8fafc"/>
+
+  <!-- Arms -->
+  <line x1="65" y1="38" x2="55" y2="35" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+  <line x1="95" y1="38" x2="105" y2="35" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Text -->
+  <text x="110" y="45" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white">Physical AI</text>
+  <text x="110" y="65" font-family="Arial, sans-serif" font-size="14" fill="white">Humanoid Robotics</text>
+</svg>

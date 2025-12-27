@@ -1,0 +1,29 @@
+/sp.specify Module 3: The AI-Robot Brain (NVIDIA Isaac™)
+
+Target audience:
+Robotics and AI students familiar with ROS 2 and simulation (Modules 1 & 2 completed)
+
+Focus:
+Advanced perception, navigation, and training pipelines for humanoid robots using NVIDIA Isaac.
+
+Chapters:
+1. NVIDIA Isaac Sim & Synthetic Data
+   - Photorealistic simulation concepts
+   - Domain randomization
+   - Synthetic dataset generation for perception models
+
+2. Isaac ROS & Accelerated Perception
+   - Hardware-accelerated VSLAM
+   - Sensor pipelines for cameras and LiDAR
+   - Real-time perception performance
+
+3. Nav2 for Humanoid Navigation
+   - Navigation stack overview
+   - Path planning for bipedal movement
+   - Obstacle avoidance and localization
+
+Success criteria:
+- Learner can explain Isaac’s role in Physical AI
+- Learner can generate synthetic data
+- Learner can configure perception and navigation pipelines
+- Outputs integrate with ROS 2 humanoid control

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320">
+  <rect width="640" height="320" fill="#2E7D32" />
+  <text x="50%" y="40%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" fill="white" font-weight="bold">
+    ROS 2 Book
+  </text>
+  <text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="white">
+    Educational Resource for Physical AI &amp; Humanoid Robotics
+  </text>
+  <circle cx="320" cy="150" r="50" fill="#FFD600" />
+  <circle cx="350" cy="150" r="50" fill="#FFD600" />
+  <circle cx="335" cy="180" r="50" fill="#FFD600" />
+</svg>

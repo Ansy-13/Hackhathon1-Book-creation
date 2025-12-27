@@ -1,0 +1,104 @@
+# Docusaurus API Contract: Physical AI Humanoid Robotics
+
+## Document API
+
+### GET /api/documents/{chapterId}
+Retrieve a specific chapter document with content and metadata.
+
+**Request**:
+- Path parameter: `chapterId` (string) - Unique identifier for the chapter
+- Query parameters: `version` (optional, string) - Version of the document
+
+**Response**:
+```
+{
+  "id": "string",
+  "title": "string",
+  "content": "markdown string",
+  "metadata": {
+    "author": "string",
+    "date": "YYYY-MM-DD",
+    "version": "string",
+    "citations": ["APA citation objects"]
+  },
+  "navigation": {
+    "position": "integer",
+    "previous": "chapterId or null",
+    "next": "chapterId or null",
+    "parent": "chapterId or null"
+  },
+  "dependencies": ["chapterId"]
+}
+```
+
+### GET /api/documents/
+Retrieve list of all available chapters.
+
+**Response**:
+```
+{
+  "documents": [
+    {
+      "id": "string",
+      "title": "string",
+      "path": "string",
+      "order": "integer"
+    }
+  ]
+}
+```
+
+## Navigation API
+
+### GET /api/navigation/
+Retrieve the complete navigation structure for the sidebar.
+
+**Response**:
+```
+{
+  "sidebar": [
+    {
+      "type": "category",
+      "label": "Module 1: The Robotic Nervous System",
+      "items": [
+        {
+          "type": "doc",
+          "id": "module-1/chapter-1-ros2-fundamentals"
+        },
+        {
+          "type": "doc",
+          "id": "module-1/chapter-2-python-agent-integration"
+        },
+        {
+          "type": "doc",
+          "id": "module-1/chapter-3-humanoid-robot-modeling"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Search API
+
+### GET /api/search/
+Search across all documents.
+
+**Query Parameters**:
+- `q` (string) - Search query
+- `limit` (integer, optional) - Number of results to return
+
+**Response**:
+```
+{
+  "results": [
+    {
+      "id": "string",
+      "title": "string",
+      "path": "string",
+      "excerpt": "string",
+      "relevance": "number"
+    }
+  ]
+}
+```

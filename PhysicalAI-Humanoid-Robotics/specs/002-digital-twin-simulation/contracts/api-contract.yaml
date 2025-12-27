@@ -1,0 +1,211 @@
+# Documentation Management API Contract
+
+## Overview
+API for managing the Digital Twin educational module content, including chapters, examples, and references.
+
+## Base URL
+`http://localhost:3000/api/v1`
+
+## Content Management Endpoints
+
+### GET /chapters
+Retrieve all available chapters for the Digital Twin module.
+
+**Response (200 OK):**
+```json
+{
+  "chapters": [
+    {
+      "id": "physics-simulation",
+      "title": "Physics Simulation in Gazebo",
+      "position": 1,
+      "word_count": 1800,
+      "learning_objectives": [
+        "Understand physics simulation fundamentals",
+        "Configure gravity, collisions, and joints"
+      ],
+      "prerequisites": [
+        "Basic ROS knowledge",
+        "Understanding of rigid body dynamics"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "unity-environments",
+      "title": "High-Fidelity Environments in Unity",
+      "position": 2,
+      "word_count": 1750,
+      "learning_objectives": [
+        "Create realistic 3D environments",
+        "Implement human-robot interaction scenarios"
+      ],
+      "prerequisites": [
+        "Basic Unity knowledge",
+        "Understanding of rendering concepts"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "sensor-simulation",
+      "title": "Sensor Simulation and Perception Readiness",
+      "position": 3,
+      "word_count": 1650,
+      "learning_objectives": [
+        "Implement realistic sensor models",
+        "Apply noise models to sensor data"
+      ],
+      "prerequisites": [
+        "Basic understanding of sensors",
+        "Knowledge of probability distributions"
+      ],
+      "status": "draft"
+    }
+  ]
+}
+```
+
+### GET /chapters/{chapterId}
+Retrieve a specific chapter by ID.
+
+**Path Parameters:**
+- `chapterId`: The ID of the chapter to retrieve
+
+**Response (200 OK):**
+```json
+{
+  "id": "physics-simulation",
+  "title": "Physics Simulation in Gazebo",
+  "content": "# Physics Simulation in Gazebo\n\n## Learning Objectives\n...",
+  "learning_objectives": [
+    "Understand physics simulation fundamentals",
+    "Configure gravity, collisions, and joints"
+  ],
+  "code_examples": [
+    {
+      "id": "gazebo-model-spawn",
+      "language": "bash",
+      "title": "Spawn a model in Gazebo",
+      "code": "gz model -f model.sdf -m robot_name",
+      "explanation": "Command to spawn a model in Gazebo simulation"
+    }
+  ],
+  "references": [
+    {
+      "id": "gazebo-docs",
+      "title": "Gazebo Simulation Documentation",
+      "url": "https://gazebosim.org/docs",
+      "apa_citation": "Open Source Robotics Foundation. (2023). Gazebo Simulation Documentation."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "exercise-1",
+      "title": "Create a simple robot model",
+      "description": "Design a simple robot with basic joints and spawn it in Gazebo",
+      "difficulty": "intermediate",
+      "expected_outcome": "A functional robot model in simulation"
+    }
+  ],
+  "status": "draft",
+  "last_modified": "2025-12-25T10:00:00Z"
+}
+```
+
+### POST /chapters/{chapterId}/validate
+Validate a chapter against academic standards and technical accuracy.
+
+**Path Parameters:**
+- `chapterId`: The ID of the chapter to validate
+
+**Request Body:**
+```json
+{
+  "content": "# Chapter content to validate...",
+  "references": [
+    {
+      "title": "Reference title",
+      "url": "https://example.com",
+      "apa_citation": "Author. (Year). Title. Publisher."
+    }
+  ]
+}
+```
+
+**Response (200 OK):**
+```json
+{
+  "valid": true,
+  "issues": [],
+  "suggestions": [
+    "Consider adding more practical examples",
+    "Include additional peer-reviewed sources"
+  ],
+  "compliance": {
+    "academic_standards": true,
+    "citation_format": true,
+    "technical_accuracy": true,
+    "word_count": {
+      "current": 1800,
+      "required_range": [1300, 2100]
+    }
+  }
+}
+```
+
+### GET /references
+Retrieve all references used in the Digital Twin module.
+
+**Response (200 OK):**
+```json
+{
+  "references": [
+    {
+      "id": "gazebo-docs",
+      "title": "Gazebo Simulation Documentation",
+      "authors": ["Open Source Robotics Foundation"],
+      "year": 2023,
+      "source": "https://gazebosim.org/docs",
+      "citation_type": "web",
+      "apa_citation": "Open Source Robotics Foundation. (2023). Gazebo Simulation Documentation. https://gazebosim.org/docs"
+    },
+    {
+      "id": "unity-robotics",
+      "title": "Unity Robotics Simulation Package",
+      "authors": ["Unity Technologies"],
+      "year": 2022,
+      "source": "Unity Asset Store",
+      "citation_type": "web",
+      "apa_citation": "Unity Technologies. (2022). Unity Robotics Simulation Package. Unity Asset Store."
+    }
+  ]
+}
+```
+
+## Error Responses
+
+All endpoints return the following error format:
+
+**400 Bad Request:**
+```json
+{
+  "error": "bad_request",
+  "message": "Description of the error",
+  "details": "Additional details about the error"
+}
+```
+
+**404 Not Found:**
+```json
+{
+  "error": "not_found",
+  "message": "The requested resource was not found"
+}
+```
+
+**500 Internal Server Error:**
+```json
+{
+  "error": "internal_error",
+  "message": "An internal server error occurred"
+}
+```
